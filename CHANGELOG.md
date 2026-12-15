@@ -1,3 +1,17 @@
+### AIRSIDE v2.6.0 (December 2026)
+
+* Added two configurable stationary charging vessels.
+* Added independent charging platform identifiers.
+* Added WGS84 charging pad positioning through settings.json.
+* Corrected collision plane alignment after vessel relocation.
+* Added optional activation of additional charging vessels.
+* Improved multirotor ground-lock and collision friction response.
+* Updated ground-lock release conditions.
+* Retained original vessel navigation APIs and charging logic.
+* Verified geographical positioning, stationary behaviour,
+  collision alignment and disabled-vessel functionality.
+* Full ROS2/PX4 landing and charging validation remains pending.
+
 ### Unreleased changes
 * Fixed multiple build issues for MacOS. [#143](https://github.com/Cosys-Lab/Cosys-AirSim/pull/143), [#144](https://github.com/Cosys-Lab/Cosys-AirSim/pull/144), and [#145](https://github.com/Cosys-Lab/Cosys-AirSim/pull/145) by v3g42. 
 * Fixed ROS2 node publishing the same duplicate messages (same timestamp and data) multiple times.

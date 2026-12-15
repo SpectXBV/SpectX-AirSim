@@ -318,5 +318,20 @@
             },
             "MaximumForceN": 1000.0
         }
+    },
+    "ChargingVessels": {
+        "Enabled": true,
+        "Vessels": [
+            {
+                "ActorTag": "ChargingShip02",
+                "Latitude": 52.6,
+                "Longitude": 4.42
+            },
+            {
+                "ActorTag": "ChargingShip03",
+                "Latitude": 52.62,
+                "Longitude": 4.41
+            }
+        ]
     }
 }

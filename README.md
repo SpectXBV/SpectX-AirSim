@@ -958,3 +958,111 @@ tests have not been repeated for this layout update.
 - Preserved astronomical sun elevation and TimeOfDay API.
 - Corrected morning sun direction verified during Play mode.
 - All turbine coordinates and geographical anchor remain unchanged.
+
+
+## Multi-Vessel Charging and Landing Physics (v2.6.0)
+
+Released: December 2026
+
+### Additional charging vessels
+
+- Added two stationary charging vessels using the existing
+  vessel model and landing deck geometry.
+- Retained the original navigable vessel and drone starting
+  positions.
+- Configured independent charging platform identifiers.
+- Added geographical positioning through settings.json.
+- Corrected collision plane alignment during vessel positioning.
+- Preserved the existing battery charging model and docking
+  eligibility conditions.
+
+### Charging platforms
+
+| Platform | Charging platform ID | Navigation |
+|---|---|---|
+| Original vessel | vessel_helideck_1 | Enabled |
+| ChargingShip02 | charging_ship_02 | Stationary |
+| ChargingShip03 | charging_ship_03 | Stationary |
+
+The existing simSetVesselTarget and simGetVesselState APIs
+continue to address the original navigable vessel.
+
+### Configurable vessel positions
+
+Add the following top-level section to settings.json:
+
+```json
+"ChargingVessels": {
+    "Enabled": true,
+    "Vessels": [
+        {
+            "ActorTag": "ChargingShip02",
+            "Latitude": 52.60000,
+            "Longitude": 4.42000
+        },
+        {
+            "ActorTag": "ChargingShip03",
+            "Latitude": 52.62000,
+            "Longitude": 4.41000
+        }
+    ]
+}
+```
+
+Latitude and longitude are WGS84 coordinates specifying
+the centre of each vessel's charging pad.
+
+The existing WTG-04 geographical anchor is used for
+coordinate conversion. Vessel heading, waterline and
+landing deck elevation are preserved.
+
+Both vessel entries are required when Enabled is true.
+
+The supplied coordinates are provisional defaults and
+can be changed without recompiling the simulator.
+Restart the simulator to apply changes.
+
+Set Enabled to false to hide the additional vessels
+and disable their collision and charging functionality.
+
+When the ChargingVessels section is absent, the
+additional vessels are disabled by default.
+
+### Landing physics improvements
+
+- Improved detection of upward-facing landing surfaces.
+- Allowed ground-lock engagement during touchdown with
+  residual horizontal velocity.
+- Corrected mass scaling in collision friction response.
+- Updated ground-lock release to consider the component
+  of force opposing gravity.
+
+These changes address the reported wind-induced sliding
+of landed drones with stopped propellers.
+
+### Validation
+
+| Test | Result |
+|---|---|
+| Unreal Editor compilation | Passed |
+| Geographical positioning | Passed |
+| Settings-only vessel repositioning | Passed |
+| Maximum collision plane alignment error | 0.092 mm |
+| Stationary vessel test (15 seconds) | Passed |
+| Measured stationary displacement | 0.000000 m |
+| Disabled vessel visibility | Passed |
+| Disabled vessel collision | Passed |
+| Disabled charging tags | Passed |
+| Original vessel API availability | Passed |
+
+The stationary and geographical positioning tests were
+completed in Unreal Editor Play mode.
+
+Full ROS2/PX4 landing, wind-induced sliding, charging,
+takeoff and vessel navigation movement validation remain
+outstanding.
+
+### Compatibility
+
+The existing WGS84 turbine layout, geographical reference,
+sun orientation, wind model and battery model are retained.
