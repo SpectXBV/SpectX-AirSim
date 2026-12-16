@@ -1066,3 +1066,50 @@ outstanding.
 
 The existing WGS84 turbine layout, geographical reference,
 sun orientation, wind model and battery model are retained.
+
+## Configurable Drone Physics (v2.6.1)
+
+AIRSIDE v2.6.1 introduces configurable per-vehicle mass
+and propulsion parameters through settings.json.
+
+### Improvements
+
+- Configurable drone mass and rotor parameters.
+- Updated reference drone physics configuration.
+- Proportional inertia scaling.
+- Updated battery energy consumption calibration.
+- Validation of configured mass and propulsion parameters.
+- Runtime physics initialization diagnostics.
+- Backward compatibility with existing configurations.
+- Retained landing physics and multi-vessel charging.
+
+### Configuration
+
+The optional Physics section under each vehicle supports
+MassKg and Rotor parameters.
+
+The Rotor section supports ThrustCoefficient,
+PowerCoefficient, MaxRPM and PropellerDiameterM.
+
+The existing Battery section supports MechanicalPowerScale
+for electrical energy consumption calibration.
+
+Refer to the supplied settings.json for the reference
+configuration.
+
+### Validation
+
+- Successful Unreal Engine 5.8.2 Development Editor build.
+- Successful initialization of all three PX4 vehicles.
+- Successful runtime physics parameter verification.
+- Successful RPC connectivity.
+- All three drones passed the stationary stability test.
+
+### Known Limitations
+
+The existing generic quadrotor geometry is retained.
+Inertia scaling, propulsion and battery calibration
+remain engineering approximations.
+
+Full flight, post-landing stability, battery endurance
+and charging validation remain pending.

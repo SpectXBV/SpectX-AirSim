@@ -64,7 +64,7 @@
                 "MotorEfficiency": 0.85,
                 "NominalVoltage": 21.6,
                 "Model": "Calibrated",
-                "MechanicalPowerScale": 17.5187,
+                "MechanicalPowerScale": 2.85,
                 "ClimbPowerCoefficient": 0.0,
                 "InternalResistanceOhm": 0.013,
                 "InitialStateOfCharge": 1.0
@@ -114,7 +114,16 @@
             "VehicleType": "PX4Multirotor",
             "X": 0.0,
             "Y": 0.0,
-            "Z": 3.2669690898053023
+            "Z": 3.2669690898053023,
+            "Physics": {
+                "MassKg": 6.0,
+                "Rotor": {
+                    "ThrustCoefficient": 0.06267147,
+                    "PowerCoefficient": 0.01687177,
+                    "MaxRPM": 5538.0,
+                    "PropellerDiameterM": 0.5334
+                }
+            }
         },
         "drone_2": {
             "Battery": {
@@ -136,7 +145,7 @@
                 "MotorEfficiency": 0.85,
                 "NominalVoltage": 21.6,
                 "Model": "Calibrated",
-                "MechanicalPowerScale": 17.5187,
+                "MechanicalPowerScale": 2.85,
                 "ClimbPowerCoefficient": 0.0,
                 "InternalResistanceOhm": 0.013,
                 "InitialStateOfCharge": 1.0
@@ -186,7 +195,16 @@
             "VehicleType": "PX4Multirotor",
             "X": 0.0,
             "Y": -3.0,
-            "Z": 3.2669690898053023
+            "Z": 3.2669690898053023,
+            "Physics": {
+                "MassKg": 6.0,
+                "Rotor": {
+                    "ThrustCoefficient": 0.06267147,
+                    "PowerCoefficient": 0.01687177,
+                    "MaxRPM": 5538.0,
+                    "PropellerDiameterM": 0.5334
+                }
+            }
         },
         "drone_3": {
             "Battery": {
@@ -208,7 +226,7 @@
                 "MotorEfficiency": 0.85,
                 "NominalVoltage": 21.6,
                 "Model": "Calibrated",
-                "MechanicalPowerScale": 17.5187,
+                "MechanicalPowerScale": 2.85,
                 "ClimbPowerCoefficient": 0.0,
                 "InternalResistanceOhm": 0.013,
                 "InitialStateOfCharge": 1.0
@@ -258,7 +276,16 @@
             "VehicleType": "PX4Multirotor",
             "X": 0.0,
             "Y": 3.0,
-            "Z": 3.2669690898053023
+            "Z": 3.2669690898053023,
+            "Physics": {
+                "MassKg": 6.0,
+                "Rotor": {
+                    "ThrustCoefficient": 0.06267147,
+                    "PowerCoefficient": 0.01687177,
+                    "MaxRPM": 5538.0,
+                    "PropellerDiameterM": 0.5334
+                }
+            }
         }
     },
     "TimeOfDay": {

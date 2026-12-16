@@ -1,3 +1,15 @@
+### AIRSIDE v2.6.1 (December 2026)
+
+- Added configurable drone mass and propulsion parameters.
+- Updated reference drone physics configuration.
+- Added proportional inertia scaling.
+- Updated battery consumption calibration.
+- Added runtime physics diagnostics.
+- Retained previous landing physics corrections.
+- Retained multi-vessel charging functionality.
+- Verified runtime initialization and stationary stability.
+- Full flight validation remains pending.
+
 ### AIRSIDE v2.6.0 (December 2026)
 
 * Added two configurable stationary charging vessels.
